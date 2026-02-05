@@ -1,0 +1,8 @@
+{
+  "session_id": "WFS-server-docker-deployment",
+  "project": "服务端docker化部署",
+  "status": "planning",
+  "type": "workflow",
+  "created_at": "2026-01-13T08:00:00Z",
+  "description": "Server-side Docker deployment with automated testing"
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎭 面具语音聊天 - 匿名社交平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 面具语音聊天</h1>
+            <p>带上神秘面具，与陌生人进行匿名语音社交 • 或切换至专业企业会议模式</p>
+        </div>
+
+        <div class="top-controls">
+            <div class="mode-indicator">
+                <span class="mode-dot" id="connection-dot"></span>
+                <span id="connection-status">未连接</span>
+            </div>
+            <button class="link-btn" id="compare-btn">查看腾讯会议对比 →</button>
+        </div>
+
+        <div class="scene-selector" id="scene-selector">
+            <div class="scene-card anonymous" data-scene="anonymous">
+                <span class="scene-icon">🎭</span>
+                <div class="scene-title">匿名面具社交</div>
+                <div class="scene-desc">带上神秘面具，与陌生人进行趣味语音互动。支持随机匹配、虚拟形象、破冰游戏，完全匿名保护隐私。</div>
+                <div class="scene-features">
+                    <span>🎲 随机匹配</span>
+                    <span>🎭 虚拟面具</span>
+                    <span>🎮 游戏互动</span>
+                    <span>🔒 强隐私</span>
+                </div>
+            </div>
+
+            <div class="scene-card enterprise" data-scene="enterprise">
+                <span class="scene-icon">👔</span>
+                <div class="scene-title">腾讯会议模式</div>
+                <div class="scene-desc">专业企业级会议体验，支持实名认证、会议录屏、协作白板，满足商务办公需求。</div>
+                <div class="scene-features">
+                    <span>📋 实名认证</span>
+                    <span>⏺️ 会议录屏</span>
+                    <span>📱 多端同步</span>
+                    <span>🏢 企业品牌</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="main-content" style="display: none;">
+            <div class="anonymous-panel" id="anonymous-panel">
+                <h2>🎭 创造你的匿名身份</h2>
+                <p style="color: #aaa; margin-bottom: 20px;">选择一个面具，生成神秘的匿名身份。你的真名不会被任何人看到。</p>
+
+                <div id="anonymous-identity"></div>
+
+                <h3>选择面具</h3>
+                <div class="mask-grid" id="mask-grid"></div>
+
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>进入房间ID（随机匹配或自定义）</label>
+                    <input type="text" id="anonymous-room-id" placeholder="留空随机匹配 / 输入自定义房间号">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="join-anonymous-btn">🔐 匿名进入房间</button>
+                    <button class="btn btn-secondary" id="regenerate-identity-btn">♻️ 重新生成身份</button>
+                </div>
+
+                <div id="anonymous-status"></div>
+            </div>
+
+            <div class="enterprise-panel" id="enterprise-panel">
+                <h2>💼 企业会议登录</h2>
+                <p style="color: #aaa; margin-bottom: 20px;">使用真实身份进入会议，支持完整的企业级功能。</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>真实姓名 *</label>
+                        <input type="text" id="ent-realname" placeholder="请输入您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>员工工号</label>
+                        <input type="text" id="ent-employeeid" placeholder="可选">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>公司名称 *</label>
+                        <input type="text" id="ent-company" placeholder="公司全称">
+                    </div>
+                    <div class="form-group">
+                        <label>部门</label>
+                        <input type="text" id="ent-dept" placeholder="可选">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>会议房间ID *</label>
+                        <input type="text" id="ent-room-id" placeholder="输入会议号">
+                    </div>
+                    <div class="form-group">
+                        <label>职位/头衔</label>
+                        <input type="text" id="ent-title" placeholder="可选">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="join-enterprise-btn">📋 进入会议</button>
+                    <button class="btn btn-secondary" id="back-btn">← 返回选择</button>
+                </div>
+
+                <div id="enterprise-status"></div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="comparison-section" style="display: none;">
+            <div class="comparison-title">🔍 功能对比：匿名社交 vs 腾讯会议</div>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>功能特性</th>
+                        <th>🎭 匿名社交</th>
+                        <th>💼 腾讯会议</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>身份管理</td>
+                        <td><span class="feature-badge badge-yes">匿名面具</span><br>一次性身份，不可逆</td>
+                        <td><span class="feature-badge badge-yes">实名认证</span><br>企业级身份</td>
+                    </tr>
+                    <tr>
+                        <td>隐私保护</td>
+                        <td><span class="feature-badge badge-yes">强隐私</span><br>不录音，30天销毁</td>
+                        <td><span class="feature-badge badge-no">公开透明</span><br>完整审计日志</td>
+                    </tr>
+                    <tr>
+                        <td>用户匹配</td>
+                        <td><span class="feature-badge badge-yes">随机匹配</span><br>兴趣标签推荐</td>
+                        <td><span class="feature-badge badge-no">固定参会</span><br>预先邀请</td>
+                    </tr>
+                    <tr>
+                        <td>会议录屏</td>
+                        <td><span class="feature-badge badge-no">不支持</span><br>保护隐私</td>
+                        <td><span class="feature-badge badge-yes">支持</span><br>云端存储</td>
+                    </tr>
+                    <tr>
+                        <td>协作工具</td>
+                        <td><span class="feature-badge badge-partial">基础聊天</span><br>游戏化互动</td>
+                        <td><span class="feature-badge badge-yes">完整协作</span><br>白板、文件共享</td>
+                    </tr>
+                    <tr>
+                        <td>品牌定制</td>
+                        <td><span class="feature-badge badge-no">通用</span><br>趣味主题</td>
+                        <td><span class="feature-badge badge-yes">支持</span><br>企业LOGO、色彩</td>
+                    </tr>
+                    <tr>
+                        <td>适用场景</td>
+                        <td><span class="feature-badge badge-partial">陌生人社交</span><br>兴趣社区、游戏</td>
+                        <td><span class="feature-badge badge-yes">商务会议</span><br>远程办公、培训</td>
+                    </tr>
+                    <tr>
+                        <td>用户群体</td>
+                        <td><span class="feature-badge badge-partial">年轻/匿名用户</span><br>强隐私需求</td>
+                        <td><span class="feature-badge badge-yes">企业/机构</span><br>合规要求</td>
+                    </tr>
+                    <tr>
+                        <td>数据留存</td>
+                        <td><span class="feature-badge badge-yes">最小化</span><br>自动清理</td>
+                        <td><span class="feature-badge badge-yes">完整合规</span><br>长期保存</td>
+                    </tr>
+                    <tr>
+                        <td>权限管理</td>
+                        <td><span class="feature-badge badge-partial">基础角色</span><br>房主/听众</td>
+                        <td><span class="feature-badge badge-yes">细粒度</span><br>企业组织架构</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 20px; padding: 15px; background: rgba(52, 152, 219, 0.1); border-radius: 8px; border-left: 3px solid #3498db;">
+                <strong style="color: #3498db;">💡 关键差异</strong><br>
+                <span style="color: #ccc; font-size: 0.9em;">
+                    本系统采用<b>适配器架构设计</b>，相同的LiveKit底层支持完全不同的业务场景：
+                    <br>• 匿名模式：以隐私保护和趣味性为核心
+                    <br>• 企业会议模式：以合规性和专业性为核心
+                    <br>• 架构优势：可通过配置快速切换模式，支持未来扩展更多场景（如教育、医疗、游戏等）
+                </span>
+            </div>
+
+            <button class="btn btn-secondary" style="margin-top: 20px; width: 100%;" id="hide-comparison-btn">收起对比</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

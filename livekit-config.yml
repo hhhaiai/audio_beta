@@ -1,0 +1,22 @@
+# LiveKit 配置文件 (v1.x 格式)
+# 参考: https://docs.livekit.io/home/server/config/
+
+# 绑定端口
+port: 7880
+
+# Redis 配置
+redis:
+  address: redis:6379
+
+# 密钥配置
+keys:
+  devkey: secret
+
+# RTC 配置
+rtc:
+  port_range_start: 50000
+  port_range_end: 60000
+  external_ip: 127.0.0.1
+
+# 日志
+log_level: info

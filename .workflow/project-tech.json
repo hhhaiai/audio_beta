@@ -1,0 +1,25 @@
+{
+  "project_overview": "LiveKit-based audio chat room system with Java Spring Boot backend and multi-platform clients (React Native mobile, Electron desktop)",
+  "technology_analysis": {
+    "description": "Real-time audio communication platform using LiveKit SDK for WebRTC",
+    "technology_stack": {
+      "infrastructure": ["Docker", "Docker Compose", "Redis 7-alpine"],
+      "realtime_communication": ["LiveKit Server 1.9.10", "LiveKit Client SDK 2.0.10"],
+      "backend": ["Java 17+", "Spring Boot 3.x", "Maven"],
+      "mobile": ["React Native", "TypeScript 5.3", "Hooks + Context"],
+      "desktop": ["Electron 28.1", "React 18.2", "Vite 5.0", "TypeScript 5.3"]
+    },
+    "architecture": {
+      "layers": ["Infrastructure (Docker/Redis)", "Backend API (Spring Boot)", "Client SDKs (LiveKit)", "UI (React/Web)"],
+      "deployment": "Docker Compose for LiveKit, manual startup for backend/clients"
+    },
+    "key_components": {
+      "livekit_server": "Containerized LiveKit service with Redis for state management",
+      "java_backend": "Spring Boot REST API at port 8080 for token generation and webhook handling",
+      "mobile_client": "React Native app with LiveKit integration and audio UI",
+      "desktop_client": "Electron app with macOS permission handling and React UI"
+    }
+  },
+  "status": "mvp_complete",
+  "current_focus": "Docker deployment and automation testing"
+}

@@ -1,0 +1,23 @@
+{
+  "conventions": {
+    "naming": "Use kebab-case for filenames, PascalCase for components/classes",
+    "structure": "Single repository with clear separation: server/, mobile/, desktop/",
+    "testing": "Automated test scripts (test-setup.sh, test-api.js) before manual testing"
+  },
+  "constraints": {
+    "docker": "Must use Docker Compose for infrastructure services",
+    "backend": "Java Spring Boot with Maven, port 8080",
+    "clients": "Use LiveKit SDK v2.x, TypeScript required",
+    "macos": "Electron must handle microphone permissions automatically"
+  },
+  "quality_rules": {
+    "deployment": "All services must be containerized or documented for manual startup",
+    "testing": "Before release: verify Docker containers, API endpoints, client connections",
+    "backward_compatibility": "Maintain existing API endpoints and configuration"
+  },
+  "learnings": {
+    "livekit_config": "LIVEKIT_KEYS format: 'key: secret' (with space, not colon)",
+    "maven_speed": "Can configure mirror for faster dependency downloads",
+    "cross_platform": "Mobile and desktop share components/services via symlink or shared source"
+  }
+}

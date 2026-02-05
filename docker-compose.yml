@@ -1,0 +1,93 @@
+# 多场景视频会议系统 - 完整部署
+# 匿名社交 + 腾讯会议模式
+version: '3.8'
+
+services:
+  # LiveKit 实时通信服务器
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: audio-livekit
+    restart: unless-stopped
+    ports:
+      - "7880:7880"  # WebSocket端口
+      - "7881:7881"  # API管理端口
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    command: --config /etc/livekit.yaml
+    depends_on:
+      - redis
+    networks:
+      - audio-network
+
+  # Redis 会话缓存（可选，生产环境推荐）
+  redis:
+    image: redis:7-alpine
+    container_name: audio-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - audio-network
+
+  # Java 后端服务（多场景适配器）
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: audio-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # LiveKit配置
+      LIVEKIT_URL: "ws://livekit:7880"
+      LIVEKIT_KEY: "${LIVEKIT_KEY:-devkey}"
+      LIVEKIT_SECRET: "${LIVEKIT_SECRET:-secret}"
+
+      # Redis配置（可选）
+      SPRING_REDIS_HOST: "redis"
+      SPRING_REDIS_PORT: "6379"
+
+      # 服务器配置
+      SERVER_PORT: "8080"
+      SPRING_PROFILES_ACTIVE: "prod"
+
+      # 场景配置开关
+      APP_SCENE_ANONYMOUS_ENABLED: "true"
+      APP_SCENE_ENTERPRISE_ENABLED: "true"
+      APP_ANONYMOUS_SESSION_TTL: "2592000"  # 30天
+
+    depends_on:
+      - livekit
+      - redis
+    networks:
+      - audio-network
+
+  # Nginx - 托管Web静态文件 + API代理
+  nginx:
+    image: nginx:alpine
+    container_name: audio-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"    # Web界面 + API
+      - "443:443"  # HTTPS（需要配置证书）
+    volumes:
+      # Nginx配置
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      # Web静态文件（可直接访问HTML）
+      - ./web-static:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    networks:
+      - audio-network
+
+networks:
+  audio-network:
+    driver: bridge
+
+volumes:
+  redis_data:
+    driver: local

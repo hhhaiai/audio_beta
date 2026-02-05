@@ -1,0 +1,375 @@
+{
+  "metadata": {
+    "task_description": "服务端docker化部署 - 实现Java Spring Boot后端的容器化，自动化构建测试，确保生产环境稳定可用的完整Docker部署方案",
+    "timestamp": "2026-01-13T08:00:00Z",
+    "keywords": ["Docker", "Java Spring Boot", "LiveKit", "容器化", "自动化测试", "部署", "Docker Compose", "Maven", "CI/CD", "health checks", "multi-stage build"],
+    "complexity": "Medium",
+    "tech_stack": {
+      "primary": ["Java 17", "Spring Boot 2.7.18", "Maven", "Docker", "Docker Compose"],
+      "infrastructure": ["LiveKit Server 1.9.10", "Redis 7-alpine"],
+      "workspace": "WFS-server-docker-deployment"
+    },
+    "session_id": "WFS-server-docker-deployment"
+  },
+  "project_context": {
+    "description": "Real-time audio communication platform using LiveKit SDK for WebRTC",
+    "technology_stack": {
+      "infrastructure": ["Docker", "Docker Compose", "Redis 7-alpine"],
+      "realtime_communication": ["LiveKit Server 1.9.10", "LiveKit Client SDK 2.0.10"],
+      "backend": ["Java 17+", "Spring Boot 2.7.18", "Maven"],
+      "mobile": ["React Native", "TypeScript 5.3", "Hooks + Context"],
+      "desktop": ["Electron 28.1", "React 18.2", "Vite 5.0", "TypeScript 5.3"]
+    },
+    "architecture": {
+      "layers": ["Infrastructure (Docker/Redis)", "Backend API (Spring Boot)", "Client SDKs (LiveKit)", "UI (React/Web)"],
+      "deployment": "Docker Compose for LiveKit, manual startup for backend/clients - **NEEDS COMPLETION**"
+    },
+    "key_components": {
+      "livekit_server": "Containerized LiveKit service with Redis for state management",
+      "java_backend": "Spring Boot REST API at port 8080 for token generation and webhook handling - NOT YET CONTAINERIZED",
+      "mobile_client": "React Native app with LiveKit integration and audio UI",
+      "desktop_client": "Electron app with macOS permission handling and React UI"
+    }
+  },
+  "project_guidelines": {
+    "conventions": {
+      "naming": "Use kebab-case for filenames, PascalCase for components/classes",
+      "structure": "Single repository with clear separation: server/, mobile/, desktop/",
+      "testing": "Automated test scripts (test-setup.sh, test-api.js) before manual testing"
+    },
+    "constraints": {
+      "docker": "Must use Docker Compose for infrastructure services",
+      "backend": "Java Spring Boot with Maven, port 8080",
+      "clients": "Use LiveKit SDK v2.x, TypeScript required",
+      "macos": "Electron must handle microphone permissions automatically"
+    },
+    "quality_rules": {
+      "deployment": "All services must be containerized or documented for manual startup",
+      "testing": "Before release: verify Docker containers, API endpoints, client connections",
+      "backward_compatibility": "Maintain existing API endpoints and configuration"
+    },
+    "learnings": {
+      "livekit_config": "LIVEKIT_KEYS format: 'key: secret' (with space, not colon)",
+      "maven_speed": "Can configure mirror for faster dependency downloads",
+      "cross_platform": "Mobile and desktop share components/services via symlink or shared source"
+    }
+  },
+  "assets": {
+    "documentation": [
+      {
+        "path": "README.md",
+        "scope": "project-wide",
+        "contains": ["Quick start guide", "API documentation", "Architecture overview", "Configuration examples"],
+        "relevance_score": 0.95
+      },
+      {
+        "path": "PROJECT_SUMMARY.md",
+        "scope": "project-summary",
+        "contains": ["MVP completion status", "Feature checklist", "Technology stack details", "Development state"],
+        "relevance_score": 0.92
+      },
+      {
+        "path": "docker-compose.yml",
+        "scope": "infrastructure",
+        "contains": ["LiveKit Server config", "Redis configuration", "Network setup", "Volume management"],
+        "relevance_score": 1.0,
+        "notes": "This exists but Java backend is NOT included. Must create Dockerfile and extend compose."
+      },
+      {
+        "path": "server/pom.xml",
+        "scope": "backend-build",
+        "contains": ["Spring Boot 2.7.18", "Java 17", "LiveKit SDK 1.3.0", "Jackson, Lombok, Validation dependencies"],
+        "relevance_score": 0.95
+      },
+      {
+        "path": "server/src/main/resources/application.properties",
+        "scope": "backend-config",
+        "contains": ["LiveKit API keys", "Server port 8080", "WebSocket URL", "CORS settings"],
+        "relevance_score": 0.90
+      }
+    ],
+    "source_code": [
+      {
+        "path": "server/src/main/java/com/sanbo/audio/AudioChatApplication.java",
+        "role": "main-application",
+        "dependencies": ["Spring Boot Autoconfiguration"],
+        "exports": ["Application main method", "Spring Boot startup"],
+        "relevance_score": 0.95,
+        "notes": "Production-ready, standard Spring Boot structure"
+      },
+      {
+        "path": "server/src/main/java/com/sanbo/audio/controller/RoomController.java",
+        "role": "api-controller",
+        "dependencies": ["LiveKitTokenService", "Request/Response DTOs"],
+        "exports": ["POST /api/room/join", "POST /api/room/apply-speak", "POST /api/room/downgrade-audience"],
+        "relevance_score": 1.0,
+        "notes": "Core API endpoints, needs Docker health check integration"
+      },
+      {
+        "path": "server/src/main/java/com/sanbo/audio/controller/WebhookController.java",
+        "role": "webhook-endpoint",
+        "dependencies": ["LiveKit event handling"],
+        "exports": ["POST /webhook/livekit"],
+        "relevance_score": 0.85,
+        "notes": "Webhook framework exists but TODO items for database integration"
+      },
+      {
+        "path": "server/src/main/java/com/sanbo/audio/service/LiveKitTokenService.java",
+        "role": "token-service",
+        "dependencies": ["LiveKit SDK"],
+        "exports": ["createRoomToken", "createAdminToken", "getWsUrl"],
+        "relevance_score": 0.90,
+        "notes": "Production-ready JWT generation with role-based permissions"
+      },
+      {
+        "path": "desktop/src/",
+        "role": "desktop-client",
+        "dependencies": ["Electron", "React", "LiveKit SDK"],
+        "relevance_score": 0.3,
+        "notes": "Not in scope - the task is server dockerization, not client updates"
+      },
+      {
+        "path": "mobile/src/",
+        "role": "mobile-client",
+        "dependencies": ["React Native", "LiveKit SDK"],
+        "relevance_score": 0.3,
+        "notes": "Not in scope - the task is server dockerization, not client updates"
+      }
+    ],
+    "config": [
+      {
+        "path": "docker-compose.yml",
+        "relevance_score": 1.0,
+        "type": "infrastructure",
+        "status": "partial",
+        "current_state": "LiveKit + Redis only"
+      },
+      {
+        "path": "server/pom.xml",
+        "relevance_score": 0.95,
+        "type": "build-config",
+        "status": "complete"
+      },
+      {
+        "path": "server/src/main/resources/application.properties",
+        "relevance_score": 0.90,
+        "type": "runtime-config"
+      }
+    ],
+    "tests": [
+      {
+        "path": "test-setup.sh",
+        "relevance_score": 1.0,
+        "type": "environment-verification",
+        "capabilities": ["Docker status check", "Port validation", "LiveKit connectivity test"]
+      },
+      {
+        "path": "test-api.js",
+        "relevance_score": 1.0,
+        "type": "api-testing",
+        "capabilities": ["Token generation test", "Role switching validation", "Error handling verification"]
+      },
+      {
+        "path": "start-demo.sh",
+        "relevance_score": 0.85,
+        "type": "automation",
+        "capabilities": ["Service orchestration", "Health validation", "Interactive setup"],
+        "notes": "Currently manual Java backend setup - needs automation improvement"
+      }
+    ]
+  },
+  "dependencies": {
+    "internal": [
+      {
+        "from": "java-backend-container",
+        "to": "livekit-server-container",
+        "type": "runtime-dependency",
+        "description": "Java backend generates tokens by communicating with LiveKit API",
+        "status": "unidirectional - Java depends on LiveKit"
+      },
+      {
+        "from": "java-backend-container",
+        "to": "redis-container",
+        "type": "optional-dependency",
+        "description": "LiveKit uses Redis for state management, indirectly affects backend",
+        "status": "optional"
+      },
+      {
+        "from": "java-backend",
+        "to": "livekit-sdk",
+        "type": "build-dependency",
+        "status": "maven-dependency"
+      }
+    ],
+    "external": [
+      {
+        "package": "eclipse-temurin",
+        "version": "17-jdk-jammy",
+        "usage": "Base image for Java Dockerfile - multi-stage build recommended",
+        "source": "web-research"
+      },
+      {
+        "package": "spring-boot-maven-plugin",
+        "version": "2.7.18",
+        "usage": "Executable JAR generation for Docker",
+        "status": "available-in-pom"
+      },
+      {
+        "package": "livekit-server-sdk",
+        "version": "1.3.0",
+        "usage": "JWT token generation with role-based permissions",
+        "status": "included-in-pom"
+      }
+    ],
+    "graph": {
+      "runtime": {
+        "container-flow": "Client ↔ LiveKit Server ←→ Redis ←→ Java Backend (port 8080)",
+        "deployment-order": "Redis → LiveKit → Java Backend (with health checks)"
+      },
+      "build": {
+        "java-depends-on": "Maven + LiveKit SDK + Spring Boot",
+        "docker-depends-on": "JDK 17 base image"
+      }
+    }
+  },
+  "conflict_detection": {
+    "risk_level": "Medium",
+    "risk_factors": [
+      {
+        "factor": "Integration with existing docker-compose",
+        "severity": "Medium",
+        "description": "Current docker-compose.yml only has LiveKit + Redis. Java backend not containerized."
+      },
+      {
+        "factor": "Test script compatibility",
+        "severity": "Low",
+        "description": "test-setup.sh checks Docker containers but assumes manual Java startup. Needs Docker integration."
+      },
+      {
+        "factor": "Application.properties configuration",
+        "severity": "Medium",
+        "description": "LiveKit config works on localhost. Need environment variable support for Docker networking."
+      },
+      {
+        "factor": "Health check implementation",
+        "severity": "High",
+        "description": "Current setup has no health checks. Docker Compose depends_on conditions won't work reliably."
+      },
+      {
+        "factor": "Production configuration",
+        "severity": "Medium",
+        "description": "Missing production-ready features: non-root user, security hardening, resource limits, logging configuration."
+      }
+    ],
+    "affected_modules": [
+      {
+        "module": "server/Dockerfile",
+        "status": "MISSING - blocker for deployment",
+        "required": true
+      },
+      {
+        "module": "docker-compose.yml (extended)",
+        "status": "PARTIAL - needs Java service definition",
+        "required": true
+      },
+      {
+        "module": "test-setup.sh",
+        "status": "REQUIRES UPDATE - add containerized Java validation",
+        "required": false
+      },
+      {
+        "module": "application.properties (Docker-compatible)",
+        "status": "NEEDS CONFIG - environment variable substitution",
+        "required": true
+      }
+    ],
+    "mitigation_strategy": [
+      {
+        "approach": "Multi-stage Docker Build",
+        "details": "Create Dockerfile: deps → package → extract → final. Use eclipse-temurin:17-jre-jammy for production."
+      },
+      {
+        "approach": "Docker Compose Extension",
+        "details": "Add java-backend service with: build context, health checks, dependency ordering on LiveKit/Redis."
+      },
+      {
+        "approach": "Environment-based Configuration",
+        "details": "Support LIVEKIT_URL, LIVEKIT_KEY, LIVEKIT_SECRET as environment variables with Docker secrets option."
+      },
+      {
+        "approach": "Health Check Integration",
+        "details": "Add /actuator/health endpoint or simple GET endpoint. Configure Docker Compose depends_on conditions."
+      },
+      {
+        "approach": "Automated Testing",
+        "details": "Extend test-setup.sh to verify Java container. Add docker-build-test.sh for full pipeline validation."
+      }
+    ],
+    "historical_conflicts": [],
+    "validation_needed": [
+      "Docker build succeeds with Spring Boot JAR",
+      "Network connectivity between containers (LiveKit ↔ Java)",
+      "Token generation works in Docker environment",
+      "test-api.js passes against containerized backend",
+      "Health check endpoints return proper status codes"
+    ]
+  },
+  "exploration_results": {
+    "manifest_path": null,
+    "exploration_count": 0,
+    "complexity": "Medium",
+    "angles": ["docker-build", "compose-integration", "health-checks", "testing"],
+    "explorations": [],
+    "aggregated_insights": {
+      "critical_files": [
+        {
+          "path": "server/Dockerfile",
+          "reason": "Missing - single critical blocker for deployment",
+          "priority": 1,
+          "expected_implementation": "Multi-stage build following Docker best practices"
+        },
+        {
+          "path": "docker-compose.yml",
+          "reason": "Partial - needs java service definition for full deployment",
+          "priority": 1,
+          "expected_implementation": "Extended with java-backend service, health checks, dependency ordering"
+        },
+        {
+          "path": "scripts/docker-build-test.sh",
+          "reason": "Convenience - automated build and test script",
+          "priority": 2,
+          "expected_implementation": "Build images, launch compose, run API tests, cleanup"
+        }
+      ],
+      "clarification_needs": [
+        {
+          "question": "Production vs Development configurations",
+          "context": "Need to define proper separation for Docker builds",
+          "options": ["Spring profiles", "Environment variables", "Separate compose files"],
+          "resolution": "Environment variables + docker-compose.prod.yml pattern"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint": "Cannot modify clients",
+          "source": "Task specification",
+          "rationale": "Only server dockerization required, clients remain unchanged"
+        }
+      ],
+      "integration_points": [
+        {
+          "point": "LiveKit ↔ Java Backend",
+          "location": "Network bridge + Environment variables",
+          "required_actions": ["Configure LiveKit webhook URL", "Update Java LiveKit URL config"]
+        }
+      ],
+      "all_patterns": [
+        "Multi-stage Dockerfile for Java apps",
+        "Health check endpoints in Spring Boot",
+        "Docker Compose depends_on with conditions",
+        "Environment variable configuration",
+        "Docker secrets for production credentials"
+      ]
+    }
+  }
+}

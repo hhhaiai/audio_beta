@@ -1,0 +1,12 @@
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/core/identity/AnonymousIdGenerator.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/controller/WebhookController.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/controller/RoomController.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/core/adapter/AnonymousSocialAdapter.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/core/config/SceneAdapterConfig.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/core/adapter/TencentMeetingAdapter.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/AudioChatApplication.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/dto/JoinRoomRequest.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/core/adapter/SceneAdapter.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/service/LiveKitTokenService.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/dto/TokenResponse.java
+/Users/sanbo/Desktop/audio/server/src/main/java/com/sanbo/audio/core/identity/MaskSystem.java
